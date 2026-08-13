@@ -1,0 +1,27 @@
+package com.bnlsoft.ocpp.central.vo;
+
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+import java.time.ZonedDateTime;
+import java.util.List;
+
+@Data
+@EqualsAndHashCode(callSuper=false)
+public class CentralRemoteStopTransactionRequest
+{
+    private String regUserNo;
+    private ZonedDateTime cntrlExcnDttm;
+    private List<Payload> payload;
+
+    @Data
+    public static class Payload
+    {
+        private String rechgstId;
+        private String rechgrId;
+        private Integer cnnctrId;
+        private Integer transactionId;
+        private String wsResponseCode;
+        private Object wsResponseMessage;
+    }
+}

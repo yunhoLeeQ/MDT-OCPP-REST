@@ -1,0 +1,732 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2023-01-01T06:10:33.348Z",
+  "__export_source": "insomnia.desktop.app:v2022.7.0",
+  "resources": [
+    {
+      "_id": "req_dce9a9a674d2446984bf4fae0424015c",
+      "parentId": "fld_b2a6ad46a47748f8bbeabf7303885347",
+      "modified": 1672476321166,
+      "created": 1671341620191,
+      "url": "http://{{ _.host }}:{{ _.restport }}/updatefirmware/",
+      "name": "UpdateFirmware",
+      "description": "## Request\n\n* corpId : 법인아이디\n* uptReqDttm : 업데이트요청일시\n* cpvendor : 충전기제조사\n* model : 모델명\n* fmwver : 펌웨어버전\n* location : 파일경로+파일명\n* regUserNo :신호 전송 사용자 NO\n* payload : 충전기 식별정보 배열\n\t* payload.rechgstId : 충전소아이디\n\t* payload.rechgrId : 충전기아이디\n\n### Request Sample\n```json\n{\n  \"corpId\" : \"LSELINK\",\n  \"uptReqDttm\":\"2022-12-18T14:05:00Z\",\n  \"cpvendor\":\"MODERNTEC\",\n  \"model\":\"MTLSCHARGER01\",\n  \"fmwver\":\"V1.0\",\n  \"location\":\"http://222.222.222.222/firmware/cphmi1208.zip\",\n\t\"regUserNo\":\"22C0000002\",\n\t\"payload\":[\n\t\t{\"rechgstId\":\"000001\",\"rechgrId\":\"01\"},\n\t\t{\"rechgstId\":\"000001\",\"rechgrId\":\"02\"}\n\t]\n}\n```\n\n\n## Response\n\nRequest의 payload 건별 WebSocket Server로 제어메세지를 전달한 결과를 추가하여 응답\n\n* corpId : 법인아이디\n* uptReqDttm : 업데이트요청일시\n* cpvendor : 충전기제조사\n* model : 모델명\n* fmwver : 펌웨어버전\n* location : 파일경로+파일명\n* payload : 충전기 식별정보 배열\n\t* payload.rechgstId : 충전소아이디\n\t* payload.rechgrId : 충전기아이디\n\t* payload.wsResponseCode : WebSocket 서버 응답 코드\n\t* payload.wsResponseMessage : WebSocket 서버 응답 내용\n\t\n### Response Sample\n```json\n{\n\t\"corpId\": \"LSELINK\",\n\t\"cpvendor\": \"MODERNTEC\",\n\t\"model\": \"MTLSCHARGER01\",\n\t\"fmwver\": \"V1.0\",\n\t\"location\": \"http://222.222.222.222/firmware/cphmi1208.zip\",\n\t\"uptReqDttm\": \"2022-12-18T14:05:00Z\",\n\t\"payload\": [\n\t\t{\n\t\t\t\"rechgstId\": \"000001\",\n\t\t\t\"rechgrId\": \"01\",\n\t\t\t\"wsResponseCode\": \"200 OK\"\n\t\t},\n\t\t{\n\t\t\t\"rechgstId\": \"000001\",\n\t\t\t\"rechgrId\": \"02\",\n\t\t\t\"wsResponseCode\": \"400 BAD_REQUEST\",\n\t\t\t\"wsResponseMessage\": {\n\t\t\t\t\"errorCode\": \"400 BAD_REQUEST\",\n\t\t\t\t\"errorMessage\": \"{\\\"errorCode\\\":\\\"400 BAD_REQUEST\\\",\\\"errorMessage\\\":\\\"충전기 : 000001/02 웹소켓이 연결되어 있지 않습니다.\\\"}\"\n\t\t\t}\n\t\t}\n\t],\n\t\"filename\": \"cphmi1208.zip\",\n\t\"path\": \"http://222.222.222.222/firmware/\"\n}\n```\n\n\n",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"corpId\" : \"LSELINK\",\n  \"uptReqDttm\":\"2022-12-18T14:05:00Z\",\n  \"cpvendor\":\"MODERNTEC\",\n  \"model\":\"MTLSCHARGER01\",\n  \"fmwver\":\"V1.0\",\n  \"location\":\"http://222.222.222.222/firmware/cphmi1208.zip\",\n\t\"regUserNo\":\"22C0000002\",\n  \"payload\":[\n\t\t{\"rechgstId\":\"000001\",\"rechgrId\":\"01\"},\n\t\t{\"rechgstId\":\"000001\",\"rechgrId\":\"02\"}\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "pair_b1c07745a41c41d3a5524029bc6f63a5"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1670119537823.75,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_b2a6ad46a47748f8bbeabf7303885347",
+      "parentId": "wrk_3f0106dace04402db1aa60665d920185",
+      "modified": "1637671845661",
+      "created": 1671341608013,
+      "name": "원격제어",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1671341608013,
+      "_type": "request_group"
+    },
+    {
+      "_id": "wrk_3f0106dace04402db1aa60665d920185",
+      "parentId": null,
+      "modified": "1637671845661",
+      "created": 1670050208589,
+      "name": "LS E-Link OCPP Rest API",
+      "description": "",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "req_85ffa1ebc14942a998067af8e159a78a",
+      "parentId": "fld_b2a6ad46a47748f8bbeabf7303885347",
+      "modified": 1672475571024,
+      "created": 1671341703410,
+      "url": "http://{{ _.host }}:{{ _.restport }}/changeavailability/",
+      "name": "ChangeAvailability",
+      "description": "## Request\n\n* corpId : 법인아이디\n* cnnctrId : 커넥터아이디\n* cntrlDivCd : 제어구분\n* excnDivCd : 실행구분\n* cntrlExcnDttm : 제어실행일시\n* regUserNo :신호 전송 사용자 NO\n* payload : 충전기 식별정보 배열\n\t* payload.rechgstId : 충전소아이디\n\t* payload.rechgrId : 충전기아이디\n\n> 제어구분\n> \n> | 값 | 의미 |\n> ---:|:---\n> | `INOPERATIVE`, `Inoperative` | 운영중지 |\n> | `OPERATIVE`, `Operatvie` | 운영재개 |\n> | `PAUSE`, `Pause` | 일시정지 |\n> | `RESTART`, `Restart` | 충전재개 |\n> | `MAINTENANCE`, `Maintenance` | 점검중 |\n> | `MANAGECOMPLETE`, `Managecomplete` | 점검완료 |\n> | `RESET`, `Reset` | 리셋 |\n\n> 실행구분\n>\n> |                                   값 | 의미         |\n> ------------------------------------:|:-----------\n> |        `HARD`, `Hard` | 리셋모드(HARD) |\n> |            `SOFT`, `Soft` | 리셋모드(SOFT) |\n> |                    `INSTANT`, `Instant` | 즉시         |\n> |                 `RESERVATION`, `Reservation` | 예약         |\n\n \n### Request Sample\n```json\n{\n  \"corpId\" : \"LSELINK\",\n\t\"cnnctrId\" : \"01\",\n\t\"cntrlDivCd\" : \"\",\n\t\"excnDivCd\" : \"\",\n\t\"cntrlExcnDttm\" : \"2022-12-18T14:05:00Z\",\n\t\"regUserNo\":\"22C0000002\",\n\t\"payload\":[\n\t\t{\"rechgstId\":\"000001\",\"rechgrId\":\"01\"},\n\t\t{\"rechgstId\":\"000001\",\"rechgrId\":\"02\"}\n\t]\n}\n```\n\n\n## Response\n\nRequest의 payload 건별 WebSocket Server로 제어메세지를 전달한 결과를 추가하여 응답\n\n* corpId : 법인아이디\n* cnnctrId : 커넥터아이디\n* cntrlDivCd : 제어구분\n* excnDivCd : 실행구분\n* cntrlExcnDttm : 제어실행일시\n* payload : 충전기 식별정보 배열\n    * payload.rechgstId : 충전소아이디\n    * payload.rechgrId : 충전기아이디\n    * payload.wsResponseCode : WebSocket 서버 응답 코드\n    * payload.wsResponseMessage : WebSocket 서버 응답 내용\n\n### Response Sample\n```json\n{\n  \"corpId\": \"LSELINK\",\n  \"cnnctrId\": \"01\",\n  \"cntrlDivCd\": \"Inoperative\",\n  \"excnDivCd\": \"Soft\",\n  \"cntrlExcnDttm\": \"2022-12-18T14:05:00Z\",\n  \"payload\": [\n    {\n      \"rechgstId\": \"000001\",\n      \"rechgrId\": \"01\",\n      \"wsResponseCode\": \"200 OK\"\n    },\n    {\n      \"rechgstId\": \"000001\",\n      \"rechgrId\": \"02\",\n      \"wsResponseCode\": \"400 BAD_REQUEST\",\n      \"wsResponseMessage\": {\n        \"errorCode\": \"400 BAD_REQUEST\",\n        \"errorMessage\": \"{\\\"errorCode\\\":\\\"400 BAD_REQUEST\\\",\\\"errorMessage\\\":\\\"충전기 : 000001/02 웹소켓이 연결되어 있지 않습니다.\\\"}\"\n      }\n    }\n  ]\n}\n```\n\n\n",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"corpId\" : \"COUPANG\",\n\t\"cnnctrId\" : \"01\",\n\t\"cntrlDivCd\" : \"OPERATIVE\",\n\t\"excnDivCd\" : \"Instant\",\n\t\"cntrlExcnDttm\" : \"2022-12-22T10:50:00Z\",\n\t\"regUserNo\":\"22C0000002\",\n\t\"payload\":[\n\t\t{\"rechgstId\":\"000001\",\"rechgrId\":\"01\"},\n\t\t{\"rechgstId\":\"000001\",\"rechgrId\":\"02\"}\n\t]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "pair_b1c07745a41c41d3a5524029bc6f63a5"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1670119537820.625,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_3f4e017c77f34d718f327649ae55ca87",
+      "parentId": "fld_b2a6ad46a47748f8bbeabf7303885347",
+      "modified": 1672475396689,
+      "created": 1671343031703,
+      "url": "http://{{ _.host }}:{{ _.restport }}/reset/",
+      "name": "Reset",
+      "description": "## Request\n\n* corpId : 법인아이디\n* cnnctrId : 커넥터아이디\n* cntrlDivCd : 제어구분\n* excnDivCd : 실행구분\n* cntrlExcnDttm : 제어실행일시\n* regUserNo :신호 전송 사용자 NO\n* payload : 충전기 식별정보 배열\n\t* payload.rechgstId : 충전소아이디\n\t* payload.rechgrId : 충
+      전기아이디
+      \
+      n
+      \
+      n>
+      제어구분
+      \
+      n>
+      \
+      n>
+      |
+      값
+      |
+      의미
+      |
+      \
+      n>
+      ---:
+      |
+      :
+      ---
+      \
+      n>
+      |
+      `
+      INOPERATIVE
+      `,
+      `
+      Inoperative
+      `
+      |
+      운영중지
+      |
+      \
+      n>
+      |
+      `
+      OPERATIVE
+      `,
+      `
+      Operatvie
+      `
+      |
+      운영재개
+      |
+      \
+      n>
+      |
+      `
+      PAUSE
+      `,
+      `
+      Pause
+      `
+      |
+      일시정지
+      |
+      \
+      n>
+      |
+      `
+      RESTART
+      `,
+      `
+      Restart
+      `
+      |
+      충전재개
+      |
+      \
+      n>
+      |
+      `
+      MAINTENANCE
+      `,
+      `
+      Maintenance
+      `
+      |
+      점검중
+      |
+      \
+      n>
+      |
+      `
+      MANAGECOMPLETE
+      `,
+      `
+      Managecomplete
+      `
+      |
+      점검완료
+      |
+      \
+      n>
+      |
+      `
+      RESET
+      `,
+      `
+      Reset
+      `
+      |
+      리셋
+      |
+      \
+      n
+      \
+      n>
+      실행구분
+      \
+      n>
+      \
+      n>
+      |
+      값
+      |
+      의미
+      |
+      \
+      n>
+      ------------------------------------:
+      |
+      :
+      -----------
+      \
+      n>
+      |
+      `
+      HARD
+      `,
+      `
+      Hard
+      `
+      |
+      리셋모드(HARD)
+      |
+      \
+      n>
+      |
+      `
+      SOFT
+      `,
+      `
+      Soft
+      `
+      |
+      리셋모드(SOFT)
+      |
+      \
+      n>
+      |
+      `
+      INSTANT
+      `,
+      `
+      Instant
+      `
+      |
+      즉시
+      |
+      \
+      n>
+      |
+      `
+      RESERVATION
+      `,
+      `
+      Reservation
+      `
+      |
+      예약
+      |
+      \
+      n
+      \
+      n
+      \
+      n
+      #
+      #
+      #
+      Request
+      Sample
+      \
+      n
+      `
+      `
+      `
+      json
+      \
+      n
+    {
+      \
+    n
+    \
+    "corpId\" : \"LSELINK\",\n\t\"cnnctrId\" : \"01\",\n\t\"cntrlDivCd\" : \"\",\n\t\"excnDivCd\" : \"\",\n\t\"cntrlExcnDttm\" : \"2022-12-18T14:05:00Z\",\n\t\"regUserNo\":\"22C0000002\",\n\t\"payload\":[\n\t\t{\"rechgstId\":\"000001\",\"rechgrId\":\"01\"},\n\t\t{\"rechgstId\":\"000001\",\"rechgrId\":\"02\"}\n\t]\n}\n```\n\n\n## Response\n\nRequest의 payload 건별 WebSocket Server로 제어메세지를 전달한 결과를 추가하여 응답\n\n* corpId : 법인아이디\n* cnnctrId : 커넥터아이디\n* cntrlDivCd : 제어구분\n* excnDivCd : 실행구분\n* cntrlExcnDttm : 제어실행일시\n* payload : 충전기 식별정보 배열\n    * payload.rechgstId : 충전소아이디\n    * payload.rechgrId : 충전기아이디\n    * payload.wsResponseCode : WebSocket 서버 응답 코드\n    * payload.wsResponseMessage : WebSocket 서버 응답 내용\n\n### Response Sample\n```json\n{\n  \"corpId\": \"LSELINK\",\n  \"cnnctrId\": \"01\",\n  \"cntrlDivCd\": \"Inoperative\",\n  \"excnDivCd\": \"Soft\",\n  \"cntrlExcnDttm\": \"2022-12-18T14:05:00Z\",\n  \"payload\": [\n    {\n      \"rechgstId\": \"000001\",\n      \"rechgrId\": \"01\",\n      \"wsResponseCode\": \"200 OK\"\n    },\n    {\n      \"rechgstId\": \"000001\",\n      \"rechgrId\": \"02\",\n      \"wsResponseCode\": \"400 BAD_REQUEST\",\n      \"wsResponseMessage\": {\n        \"errorCode\": \"400 BAD_REQUEST\",\n        \"errorMessage\": \"{\\\"errorCode\\\":\\\"400 BAD_REQUEST\\\",\\\"errorMessage\\\":\\\"충전기 : 000001/02 웹소켓이 연결되어 있지 않습니다.\\\"}\"\n      }\n    }\n  ]\n}\n```\n\n\n",
+    "method"
+    :
+    "POST",
+    "body"
+    :
+    {
+      "mimeType": "application/json",
+      "text": "{\n  \"corpId\" : \"LSELINK\",\n\t\"cnnctrId\" : \"01\",\n\t\"cntrlDivCd\" : \"Inoperative\",\n\t\"excnDivCd\" : \"HARD\",\n\t\"cntrlExcnDttm\" : \"2022-12-18T14:05:00Z\",\n\t\"regUserNo\":\"22C0000002\",\n\t\"payload\":[\n\t\t{\"rechgstId\":\"000001\",\"rechgrId\":\"01\"},\n\t\t{\"rechgstId\":\"000001\",\"rechgrId\":\"02\"}\n\t]\n}"
+    },
+    "parameters"
+    :
+    [],
+    "headers"
+    :
+    [
+      {
+        "name": "Content-Type",
+        "value": "application/json",
+        "id": "pair_b1c07745a41c41d3a5524029bc6f63a5"
+      }
+    ],
+    "authentication"
+    :
+    {},
+    "metaSortKey"
+    :
+    -1670119537819.0625,
+    "isPrivate"
+    :
+    false,
+    "settingStoreCookies"
+    :
+    true,
+    "settingSendCookies"
+    :
+    true,
+    "settingDisableRenderRequestBody"
+    :
+    false,
+    "settingEncodeUrl"
+    :
+    true,
+    "settingRebuildPath"
+    :
+    true,
+    "settingFollowRedirects"
+    :
+    "global",
+    "_type"
+    :
+    "request"
+    },
+    {
+      "_id": "req_4e7e082993194e4a8051adce68a2a91d",
+      "parentId": "fld_b2a6ad46a47748f8bbeabf7303885347",
+      "modified": 1672474445344,
+      "created": 1671451409463,
+      "url": "http://{{ _.host }}:{{ _.restport }}/datatransfer/changemode/",
+      "name": "DataTransfer(changemode)",
+      "description": "## Request\n\n```json\n{\n  \"cntrlExcnDttm\" : datetime,\n  \"payload\":[ data... ]\n}\n```\n\n* regUserNo :신호 전송 사용자 NO\n* cntrlExcnDttm : 반영일시\n* payload : 요청 DATA\n  * rechgstId : 충전소아이디\n  * rechgrId : 충전기아이디\n  * corpId : 법인아이디\n  * cnnctrId : 커넥터아이디\n  * rechgAmt : 충전량\n  * rechgElec : 충전전력\n  * hh00 : 0시\n  * hh01 : 1시\n  * ...\n  * hh23 : 23시\n\n### Request Sample\n\n```json\n{\n\t\"regUserNo\":\"22C0000002\",\n  \"cntrlExcnDttm\": \"2022-12-18T14:05:00Z\",\n  \"payload\": [\n    {\n      \"rechgstId\": \"000001\",\n      \"rechgrId\": \"01\",\n      \"corpId\": \"LSELINK\",\n      \"cnnctrId\": \"01\",\n      \"rechgAmt\": \"100\",\n      \"rechgElec\": \"200\",\n      \"hh00\": \"0\",\n      \"hh01\": \"0\",\n      \"hh02\": \"0\",\n      \"hh03\": \"0\",\n      \"hh04\": \"0\",\n      \"hh05\": \"0\",\n      \"hh06\": \"0\",\n      \"hh07\": \"0\",\n      \"hh08\": \"0\",\n      \"hh09\": \"0\",\n      \"hh10\": \"0\",\n      \"hh11\": \"0\",\n      \"hh12\": \"0\",\n      \"hh13\": \"0\",\n      \"hh14\": \"0\",\n      \"hh15\": \"0\",\n      \"hh16\": \"0\",\n      \"hh17\": \"0\",\n      \"hh18\": \"0\",\n      \"hh19\": \"0\",\n      \"hh20\": \"0\",\n      \"hh21\": \"0\",\n      \"hh22\": \"0\",\n      \"hh23\": \"0\"\n    },\n    {\n      \"rechgstId\": \"000001\",\n      \"rechgrId\": \"02\",\n      \"corpId\": \"LSELINK\",\n      \"cnnctrId\": \"01\",\n      \"rechgAmt\": \"100\",\n      \"rechgElec\": \"200\",\n      \"hh00\": \"0\",\n      \"hh01\": \"0\",\n      \"hh02\": \"0\",\n      \"hh03\": \"0\",\n      \"hh04\": \"0\",\n      \"hh05\": \"0\",\n      \"hh06\": \"0\",\n      \"hh07\": \"0\",\n      \"hh08\": \"0\",\n      \"hh09\": \"0\",\n      \"hh10\": \"0\",\n      \"hh11\": \"0\",\n      \"hh12\": \"0\",\n      \"hh13\": \"0\",\n      \"hh14\": \"0\",\n      \"hh15\": \"0\",\n      \"hh16\": \"0\",\n      \"hh17\": \"0\",\n      \"hh18\": \"0\",\n      \"hh19\": \"0\",\n      \"hh20\": \"0\",\n      \"hh21\": \"0\",\n      \"hh22\": \"0\",\n      \"hh23\": \"0\"\n    }\n  ]\n}\n```\n\n## Response\n\n```json\n{\n  \"cntrlExcnDttm\" : datetime,\n  \"payload\":[ data... ]\n}\n```\n\n* cntrlExcnDttm : 반영일시\n* payload : 요청 DATA\n  * rechgstId : 충전소아이디\n  * rechgrId : 충전기아이디\n  * corpId : 법인아이디\n  * cnnctrId : 커넥터아이디\n  * rechgAmt : 충 전량\n  * rechgElec : 충전전력\n  * hh00 : 0시\n  * hh01 : 1시\n  * ...\n  * hh23 : 23시\n  * uuid : 충전기별 생성된 메세지 UUID\n  * wsResponseCode : WebSocket 서버 응답 코드\n  * wsResponseMessage : WebSocket 서버 응답 내용\n\n### Response Sample\n\n```json\n{\n  \"cntrlExcnDttm\": \"2022-12-18T14:05:00Z\",\n  \"payload\": [\n    {\n      \"corpId\": \"LSELINK\",\n      \"rechgstId\": \"000001\",\n      \"rechgrId\": \"01\",\n      \"cnnctrId\": \"01\",\n      \"rechgAmt\": 100,\n      \"rechgElec\": 200,\n      \"hh00\": \"0\",\n      \"hh01\": \"0\",\n      \"hh02\": \"0\",\n      \"hh03\": \"0\",\n      \"hh04\": \"0\",\n      \"hh05\": \"0\",\n      \"hh06\": \"0\",\n      \"hh07\": \"0\",\n      \"hh08\": \"0\",\n      \"hh09\": \"0\",\n      \"hh10\": \"0\",\n      \"hh11\": \"0\",\n      \"hh12\": \"0\",\n      \"hh13\": \"0\",\n      \"hh14\": \"0\",\n      \"hh15\": \"0\",\n      \"hh16\": \"0\",\n      \"hh17\": \"0\",\n      \"hh18\": \"0\",\n      \"hh19\": \"0\",\n      \"hh20\": \"0\",\n      \"hh21\": \"0\",\n      \"hh22\": \"0\",\n      \"hh23\": \"0\",\n      \"uuid\": \"f0e05b0b-84c5-41ec-a6d0-0963d1235145\",\n      \"wsResponseCode\": \"200 OK\"\n    },\n    {\n      \"corpId\": \"LSELINK\",\n      \"rechgstId\": \"000001\",\n      \"rechgrId\": \"02\",\n      \"cnnctrId\": \"01\",\n      \"rechgAmt\": 100,\n      \"rechgElec\": 200,\n      \"hh00\": \"0\",\n      \"hh01\": \"0\",\n      \"hh02\": \"0\",\n      \"hh03\": \"0\",\n      \"hh04\": \"0\",\n      \"hh05\": \"0\",\n      \"hh06\": \"0\",\n      \"hh07\": \"0\",\n      \"hh08\": \"0\",\n      \"hh09\": \"0\",\n      \"hh10\": \"0\",\n      \"hh11\": \"0\",\n      \"hh12\": \"0\",\n      \"hh13\": \"0\",\n      \"hh14\": \"0\",\n      \"hh15\": \"0\",\n      \"hh16\": \"0\",\n      \"hh17\": \"0\",\n      \"hh18\": \"0\",\n      \"hh19\": \"0\",\n      \"hh20\": \"0\",\n      \"hh21\": \"0\",\n      \"hh22\": \"0\",\n      \"hh23\": \"0\",\n      \"uuid\": \"a851d88e-b670-4471-9655-9a14afe5c9e2\",\n      \"wsResponseCode\": \"400 BAD_REQUEST\",\n      \"wsResponseMessage\": {\n        \"errorCode\": \"400 BAD_REQUEST\",\n        \"errorMessage\": \"{\\\"errorCode\\\":\\\"400 BAD_REQUEST\\\",\\\"errorMessage\\\":\\\"충전기 : 000001/02 웹소켓이 연결되어 있지 않습니다.\\\"}\"\n      }\n    }\n  ]\n}\n```",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n\t\"regUserNo\":\"22C0000002\",\n\t\"cntrlExcnDttm\" : \"2022-12-18T14:05:00Z\",\n\t\"payload\":[\n\t\t{\n\t\t\t\"rechgstId\":\"000001\",\"rechgrId\":\"01\",\"corpId\": \"LSELINK\",\"cnnctrId\": \"01\",\"rechgAmt\": \"100\",\"rechgElec\": \"120\",\"hh00\": \"0\",\"hh01\": \"0\",\"hh02\": \"0\",\"hh03\": \"0\",\"hh04\": \"0\",\"hh05\": \"0\",\"hh06\": \"0\",\"hh07\": \"0\",\"hh08\": \"0\",\"hh09\": \"0\",\"hh10\": \"0\",\"hh11\": \"0\",\"hh12\": \"0\",\"hh13\": \"0\",\"hh14\": \"0\",\"hh15\": \"0\",\"hh16\": \"0\",\"hh17\": \"0\",\"hh18\": \"0\",\"hh19\": \"0\",\"hh20\": \"0\",\"hh21\": \"0\",\"hh22\": \"0\",\"hh23\": \"0\"\n\t\t},\n\t\t{\n\t\t\t\"rechgstId\":\"000001\",\"rechgrId\":\"02\",\"corpId\": \"LSELINK\",\"cnnctrId\": \"01\",\"rechgAmt\": \"100\",\"rechgElec\": \"120\",\"hh00\": \"0\",\"hh01\": \"0\",\"hh02\": \"0\",\"hh03\": \"0\",\"hh04\": \"0\",\"hh05\": \"0\",\"hh06\": \"0\",\"hh07\": \"0\",\"hh08\": \"0\",\"hh09\": \"0\",\"hh10\": \"0\",\"hh11\": \"0\",\"hh12\": \"0\",\"hh13\": \"0\",\"hh14\": \"0\",\"hh15\": \"0\",\"hh16\": \"0\",\"hh17\": \"0\",\"hh18\": \"0\",\"hh19\": \"0\",\"hh20\": \"0\",\"hh21\": \"0\",\"hh22\": \"0\",\"hh23\": \"0\"\n\t\t}\n\t]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "pair_b1c07745a41c41d3a5524029bc6f63a5"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1670119537818.2812,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_4db64d5bf44242fca724059144dd5739",
+      "parentId": "fld_b2a6ad46a47748f8bbeabf7303885347",
+      "modified": 1672552248113,
+      "created": 1672550638466,
+      "url": "http://{{ _.host }}:{{ _.restport }}/remotestarttransaction/",
+      "name": "RemoteStartTransaction",
+      "description": "## Request\n\n```json\n{\n  \"regUserNo\" : string,\n  \"cntrlExcnDttm\" : datetime,\n  \"payload\":[ data... ]\n}\n```\n\n* regUserNo : 신호 전송 사용자 NO\n* cntrlExcnDttm : 전송일시\n* payload : 요청 DATA\n  * rechgstId : 충전소아이디\n  * rechgrId : 충전기아이디\n  * connectorId : 커넥터아이디\n  * chargingProfile : 충전기 프로필 정보\n  * idTag : 필수.  id토큰\n\n### Request Sample\n\n```json\n{\n  \"regUserNo\":\"22C0000002\",\n\t\"cntrlExcnDttm\" : \"2022-12-18T14:05:00Z\",\n\t\"payload\":[\n\t\t{\n\t\t\t\"rechgstId\":\"000001\",\"rechgrId\":\"01\",\"connectorId\":1,\"chargingProfile\":null,\"idTag\":\"C1234\"\n\t\t},\n\t\t{\n\t\t\t\"rechgstId\":\"000001\",\"rechgrId\":\"02\",\"connectorId\":1,\"chargingProfile\":null,\"idTag\":\"C1234\"\n\t\t}\n\t]\n}\n```\n\n## Response\n\n```json\n{\n  \"regUserNo\" : string,\n  \"cntrlExcnDttm\" : datetime,\n  \"payload\":[ data... ]\n}\n```\n\n* cntrlExcnDttm : 반영일시\n* payload : 요청 DATA\n  * rechgstId : 충전소아이디\n  * rechgrId : 충전기아이디\n  * connectorId : 커넥터아이디\n  * chargingProfile : 충전기 프로필 정보\n  * idTag : 필수.  id토큰\t\n  * wsResponseCode : WebSocket 서버 응답 코드\n  * wsResponseMessage : WebSocket 서버 응답 내용\n\n### Response Sample\n\n```json\n{\n\t\"regUserNo\": \"22C0000002\",\n\t\"cntrlExcnDttm\": \"2022-12-18T14:05:00Z\",\n\t\"payload\": [\n\t\t{\n\t\t\t\"rechgstId\": \"000001\",\n\t\t\t\"rechgrId\": \"01\",\n\t\t\t\"connectorId\": 1,\n\t\t\t\"idTag\": \"C1234\",\n\t\t\t\"wsResponseCode\": \"200 OK\"\n\t\t},\n\t\t{\n\t\t\t\"rechgstId\": \"000001\",\n\t\t\t\"rechgrId\": \"02\",\n\t\t\t\"connectorId\": 1,\n\t\t\t\"idTag\": \"C1234\",\n\t\t\t\"wsResponseCode\": \"400 BAD_REQUEST\",\n\t\t\t\"wsResponseMessage\": {\n\t\t\t\t\"errorCode\": \"400 BAD_REQUEST\",\n\t\t\t\t\"errorMessage\": \"{\\\"errorCode\\\":\\\"400 BAD_REQUEST\\\",\\\"errorMessage\\\":\\\"충전기 : 000001/02 웹소켓이 연결되어 있지 않습니다.\\\"}\"\n\t\t\t}\n\t\t}\n\t]\n}\n```",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n\t\"regUserNo\":\"22C0000002\",\n\t\"cntrlExcnDttm\" : \"2022-12-18T14:05:00Z\",\n\t\"payload\":[\n\t\t{\n\t\t\t\"rechgstId\":\"000001\",\"rechgrId\":\"01\",\"connectorId\":1,\"chargingProfile\":null,\"idTag\":\"C1234\"\n\t\t},\n\t\t{\n\t\t\t\"rechgstId\":\"000001\",\"rechgrId\":\"02\",\"connectorId\":1,\"chargingProfile\":null,\"idTag\":\"C1234\"\n\t\t}\n\t]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "pair_b1c07745a41c41d3a5524029bc6f63a5"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1670119537818.1836,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_176033c79f82415997b21ddc7bbe16b1",
+      "parentId": "fld_b2a6ad46a47748f8bbeabf7303885347",
+      "modified": 1672553392275,
+      "created": 1672552625651,
+      "url": "http://{{ _.host }}:{{ _.restport }}/remotestoptransaction/",
+      "name": "RemoteStopTransaction",
+      "description": "## Request\n\n```json\n{\n  \"regUserNo\" : string,\n  \"cntrlExcnDttm\" : datetime,\n  \"payload\":[ data... ]\n}\n```\n\n* regUserNo : 신호 전송 사용자 NO\n* cntrlExcnDttm : 전송일시\n* payload : 요청 DATA\n  * rechgstId : 충전소아이디\n  * rechgrId : 충전기아이디\n  * transactionId : 필수. 트랜잭션 아이디\n\n### Request Sample\n\n```json\n{\n\t\"regUserNo\":\"22C0000002\",\n\t\"cntrlExcnDttm\" : \"2022-12-18T14:05:00Z\",\n\t\"payload\":[\n\t\t{\n\t\t\t\"rechgstId\":\"000001\",\"rechgrId\":\"01\",\"transactionId\":20\n\t\t},\n\t\t{\n\t\t\t\"rechgstId\":\"000001\",\"rechgrId\":\"02\",\"transactionId\":20\n\t\t}\n\t]\n}\n```\n\n## Response\n\n```json\n{\n  \"regUserNo\" : string,\n  \"cntrlExcnDttm\" : datetime,\n  \"payload\":[ data... ]\n}\n```\n\n* regUserNo : 신호 전송 사용자 NO\n* cntrlExcnDttm : 전송일시\n* payload : 요청 DATA\n  * rechgstId : 충전소아이디\n  * rechgrId : 충전기아이디\n  * transactionId : 필수. 트랜잭션 아이 디\n  * wsResponseCode : WebSocket 서버 응답 코드\n  * wsResponseMessage : WebSocket 서버 응답 내용\n\n### Response Sample\n\n```json\n{\n\t\"regUserNo\": \"22C0000002\",\n\t\"cntrlExcnDttm\": \"2022-12-18T14:05:00Z\",\n\t\"payload\": [\n\t\t{\n\t\t\t\"rechgstId\": \"000001\",\n\t\t\t\"rechgrId\": \"01\",\n\t\t\t\"transactionId\": 20,\n\t\t\t\"wsResponseCode\": \"200 OK\"\n\t\t},\n\t\t{\n\t\t\t\"rechgstId\": \"000001\",\n\t\t\t\"rechgrId\": \"02\",\n\t\t\t\"transactionId\": 20,\n\t\t\t\"wsResponseCode\": \"400 BAD_REQUEST\",\n\t\t\t\"wsResponseMessage\": {\n\t\t\t\t\"errorCode\": \"400 BAD_REQUEST\",\n\t\t\t\t\"errorMessage\": \"{\\\"errorCode\\\":\\\"400 BAD_REQUEST\\\",\\\"errorMessage\\\":\\\"충전기 : 000001/02 웹소켓이 연결되어 있지 않습니다.\\\"}\"\n\t\t\t}\n\t\t}\n\t]\n}\n```",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n\t\"regUserNo\":\"22C0000002\",\n\t\"cntrlExcnDttm\" : \"2022-12-18T14:05:00Z\",\n\t\"payload\":[\n\t\t{\n\t\t\t\"rechgstId\":\"000001\",\"rechgrId\":\"01\",\"transactionId\":20\n\t\t},\n\t\t{\n\t\t\t\"rechgstId\":\"000001\",\"rechgrId\":\"02\",\"transactionId\":20\n\t\t}\n\t]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "pair_b1c07745a41c41d3a5524029bc6f63a5"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1670119537818.1348,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_e75c59107b9742799e5a7e852bdd1c94",
+      "parentId": "fld_b2a6ad46a47748f8bbeabf7303885347",
+      "modified": 1671626816418,
+      "created": 1671625149197,
+      "url": "http://{{ _.host }}:{{ _.wsport }}/wsconns/",
+      "name": "WebSocket Connections",
+      "description": "현재 연결되어 있는 웹소켓 세션 목록과 상태 확인\n\n## Response Sample\n\n```json\n[\n\t{\n\t\t\"rechgstId\": \"000001\",\n\t\t\"rechgrId\": \"01\",\n\t\t\"webSocketId\": \"ed3b07c4-9bff-99f2-300d-22d33d207926\",\n\t\t\"open\": true\n\t}\n]\n```\n\n* rechgstId : 충전소아이디\n* rechgrId : 충전기아이디\n* webSocketId : 웹소켓세션아이디\n* open : 연결된상태인지여부",
+      "method": "GET",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "pair_b1c07745a41c41d3a5524029bc6f63a5"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1670119537818.086,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_e923bbf2103145e2b2bbaff63f665b8c",
+      "parentId": "fld_b2a6ad46a47748f8bbeabf7303885347",
+      "modified": 1671626823263,
+      "created": 1671626572707,
+      "url": "http://{{ _.host }}:{{ _.restport }}/wsstatus/",
+      "name": "WebSocket  Status",
+      "description": "현재 연결되어 있는 웹소켓 세션 목록과 상태 확인   \nWebSocket 서버의 [GET] /wsconns/ 주소를 호출하여 획득한 정보를 응답한다.\n\n## Response Sample\n\n```json\n[\n\t{\n\t\t\"rechgstId\": \"000001\",\n\t\t\"rechgrId\": \"01\",\n\t\t\"webSocketId\": \"ed3b07c4-9bff-99f2-300d-22d33d207926\",\n\t\t\"open\": true\n\t}\n]\n```\n\n* rechgstId : 충전소아이디\n* rechgrId : 충전기아이디\n* webSocketId : 웹소켓세션아이디\n* open : 연결된상태인지여부",
+      "method": "GET",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "pair_b1c07745a41c41d3a5524029bc6f63a5"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1670119537817.9883,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "env_77287fefd71ebe81103f8934ffce69424d1bcb91",
+      "parentId": "wrk_3f0106dace04402db1aa60665d920185",
+      "modified": 1671543238788,
+      "created": 1670050208598,
+      "name": "Base Environment",
+      "data": {
+        "host": "20.249.81.165",
+        "restport": "10000",
+        "wsport": "9090"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "host",
+          "restport",
+          "wsport"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1670050208598,
+      "_type": "environment"
+    },
+    {
+      "_id": "jar_895ad6edb84679163c13768da480ccb8166657df",
+      "parentId": "wrk_3f0106dace04402db1aa60665d920185",
+      "modified": 1670050208600,
+      "created": 1670050208600,
+      "name": "Default Jar",
+      "cookies": [],
+      "_type": "cookie_jar"
+    },
+    {
+      "_id": "spc_0c5b6ea0b4b64a9689da90e94c7e7c11",
+      "parentId": "wrk_3f0106dace04402db1aa60665d920185",
+      "modified": 1670050208593,
+      "created": 1670050208593,
+      "fileName": "LS_ITC Rest API",
+      "contents": "",
+      "contentType": "yaml",
+      "_type": "api_spec"
+    },
+    {
+      "_id": "env_0de13f1f50dc46e39a5024fefbe2fef9",
+      "parentId": "env_77287fefd71ebe81103f8934ffce69424d1bcb91",
+      "modified": 1671545766894,
+      "created": 1671543223439,
+      "name": "lsElink",
+      "data": {
+        "host": "20.249.81.165",
+        "restport": "10000",
+        "wsport": "9090"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "host",
+          "restport",
+          "wsport"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1671543223439,
+      "_type": "environment"
+    },
+    {
+      "_id": "env_31395bb4bd854e68ac98f34c90a7e550",
+      "parentId": "env_77287fefd71ebe81103f8934ffce69424d1bcb91",
+      "modified": 1672470208694,
+      "created": 1671543251101,
+      "name": "localTest",
+      "data": {
+        "host": "localhost",
+        "restport": "10000",
+        "wsport": "9090"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "host",
+          "restport",
+          "wsport"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1671543251101,
+      "_type": "environment"
+    },
+    {
+      "_id": "env_31afbcdafa2c453b831d9fcbef69a6b5",
+      "parentId": "env_77287fefd71ebe81103f8934ffce69424d1bcb91",
+      "modified": 1672470285260,
+      "created": 1672470209858,
+      "name": "New Environment",
+      "data": {
+        "host": "211.244.31.237",
+        "restport": "10000",
+        "wsport": "9090"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "host",
+          "restport",
+          "wsport"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1672470209858,
+      "_type": "environment"
+    },
+    {
+      "_id": "ws-payload_a174f220dc534455831b5df11b9b0cf3",
+      "parentId": "ws-req_6f376e42870244d28a70ed27fd9cd231",
+      "modified": "1637671845661",
+      "created": 1671388529351,
+      "name": "New Payload",
+      "value": " [2,\"5419956285ed41b79cc4c534124e1b74\",\"Authorize\",{\"idTag\":\"C1234\"}]",
+      "mode": "text/plain",
+      "_type": "websocket_payload"
+    },
+    {
+      "_id": "ws-payload_8c8e5c4d51a242ffb763a6242d1db8a6",
+      "parentId": "ws-req_348bb6b1e47446f9953ad78ee8261e22",
+      "modified": 1672382559516,
+      "created": 1671388776062,
+      "name": "New Payload",
+      "value": "[2,\"5419956285ed41b79cc4c534124e1b74\",\"Authorize\",{\n  \"idTaTg\":\"C1234\"\n}]",
+      "mode": "text/plain",
+      "_type": "websocket_payload"
+    },
+    {
+      "_id": "ws-payload_d1accc8e21764a0187f924a40dd29798",
+      "parentId": "ws-req_0fde7828d5d948219f09e531ea195134",
+      "modified": 1672543647505,
+      "created": 1671388796188,
+      "name": "New Payload",
+      "value": "[2,\"fcea5478-044e-4ba0-ae09-2e1ba5e81da8\",\"BootNotification\",{\"chargeBoxSerialNumber\":\"000001\",\"chargePointModel\":\"MC-MS120-1A\",\"chargePointSerialNumber\":\"01\",\"chargePointVendor\":\"MODERNTEC\",\"firmwareVersion\":\"V1.0\",\"iccid\":\"\",\"imsi\":\"\",\"meterSerialNumber\":\"\",\"meterType\":\"\"}]",
+      "mode": "text/plain",
+      "_type": "websocket_payload"
+    },
+    {
+      "_id": "ws-payload_54e0787d996041b1860ecdfa01851d44",
+      "parentId": "ws-req_465b55b88d97428fa6a6fc4d214bce3f",
+      "modified": 1672542285342,
+      "created": 1671943452213,
+      "name": "New Payload",
+      "value": "[2,\"3c331fc7-e368-495c-9b2d-6ab87ac483ec\",\"DataTransfer\",{\"vendorId\":\"MODERNTEC\",\"messageId\":\"statusnoti\",\"data\":\"{\\\"connectorId\\\":1,\\\"status\\\":\\\"DM\\\"}\"}]",
+      "mode": "text/plain",
+      "_type": "websocket_payload"
+    },
+    {
+      "_id": "ws-payload_c14b2c12bede4231a2b55ac9a3f99ed1",
+      "parentId": "ws-req_a4ad38138f454dcca4295ddafef88d73",
+      "modified": 1672551397528,
+      "created": 1672054817336,
+      "name": "New Payload",
+      "value": "[2,\"d463d1e9-041f-4947-bec4-c2fb8a4c1021\",\"StatusNotification\",{\"connectorId\":1,\"errorCode\":\"InternalError\",\"info\":null,\"status\":\"Available\",\"timestamp\":\"2023-01-01T12:17:33.874Z\",\"vendorId\":\"MODERNTEC\",\"vendorErrorCode\":\"40\"}]\n\n",
+      "mode": "text/plain",
+      "_type": "websocket_payload"
+    },
+    {
+      "_id": "ws-payload_db67b68611384181997eef304596f457",
+      "parentId": "ws-req_2218a4dec86b4de3ba55d6c2df632b33",
+      "modified": 1672237761589,
+      "created": 1672055026668,
+      "name": "New Payload",
+      "value": "[2,\"2a8479ac-7de3-44df-b525-e6a02aacc5f1\",\"StopTransaction\",{\"idTag\":\"C5413\",\"meterStop\":802,\"timestamp\":\"2022-12-26T16:54:35.269Z\",\"transactionId\":1,\"reason\":\"Local\",\"transactionData\":[{\"timestamp\":\"2022-12-26T16:54:35.269Z\",\"sampledValue\":[{\"value\":\"0.139\",\"context\":\"Transaction.End\",\"format\":\"Raw\",\"measurand\":\"Current.Export\",\"phase\":\"L1\",\"location\":\"Outlet\",\"unit\":\"kWh\"},{\"value\":\"99\",\"context\":\"Transaction.End\",\"format\":\"Raw\",\"measurand\":\"Current.Export\",\"phase\":\"L1\",\"location\":\"Outlet\",\"unit\":\"Percent\"}]}]}]",
+      "mode": "text/plain",
+      "_type": "websocket_payload"
+    },
+    {
+      "_id": "ws-payload_5a0f62f3502a40b091fe64b5e5ee1160",
+      "parentId": "ws-req_7934338dcedc4a3181575f29884611da",
+      "modified": 1672382848671,
+      "created": 1672055399631,
+      "name": "New Payload",
+      "value": "[2,\"b3c03f32-65c8-4205-83be-484134d96eba\",\"DataTransfer\",{\"vendorId\":\"MODERNTEC\",\"messageId\":\"unitprice.req\",\"data\":\"{\\\"chargeBoxSerialNumber\\\":\\\"000001\\\",\\\"chargePointSerialNumber\\\":\\\"01\\\",\\\"connectorId\\\":1}\"}]",
+      "mode": "text/plain",
+      "_type": "websocket_payload"
+    },
+    {
+      "_id": "ws-payload_622dfc3d66e1458084bbd69ce8024031",
+      "parentId": "ws-req_ffea045584354c91ae282ed0f5e9d6d1",
+      "modified": 1672380091973,
+      "created": 1672055847268,
+      "name": "New Payload",
+      "value": "[2,\"4673742e-88ec-4764-a78c-38fe20cdd996\",\"StartTransaction\",{\"connectorId\":1,\"idTag\":\"C5413\",\"meterStart\":663,\"reservationId\":0,\"timestamp\":\"2022-12-26T16:54:32.269Z\"}]",
+      "mode": "text/plain",
+      "_type": "websocket_payload"
+    },
+    {
+      "_id": "ws-payload_5c05cf23021e414a85bd41364870dcba",
+      "parentId": "ws-req_8faeced2552f466f84f753b74b6bbe4d",
+      "modified": 1672382855111,
+      "created": 1672237585370,
+      "name": "New Payload",
+      "value": "[2,\"b3c03f32-65c8-4205-83be-484134d96eba\",\"DataTransfer\",{\"vendorId\":\"MODERNTEC\",\"messageId\":\"changemode.req\",\"data\":\"{\\\"rechgstId\\\":\\\"000001\\\",\\\"rechgrId\\\":\\\"02\\\",\\\"corpId\\\": \\\"LSELINK\\\",\\\"cnnctrId\\\": \\\"01\\\",\\\"rechgAmt\\\": \\\"100\\\",\\\"rechgElec\\\": \\\"200\\\",\\\"hh00\\\": \\\"0\\\",\\\"hh01\\\": \\\"0\\\",\\\"hh02\\\": \\\"0\\\",\\\"hh03\\\": \\\"0\\\",\\\"hh04\\\": \\\"0\\\",\\\"hh05\\\": \\\"0\\\",\\\"hh06\\\": \\\"0\\\",\\\"hh07\\\": \\\"0\\\",\\\"hh08\\\": \\\"0\\\",\\\"hh09\\\": \\\"0\\\",\\\"hh10\\\": \\\"0\\\",\\\"hh11\\\": \\\"0\\\",\\\"hh12\\\": \\\"0\\\",\\\"hh13\\\": \\\"0\\\",\\\"hh14\\\": \\\"0\\\",\\\"hh15\\\": \\\"0\\\",\\\"hh16\\\": \\\"0\\\",\\\"hh17\\\": \\\"0\\\",\\\"hh18\\\": \\\"0\\\",\\\"hh19\\\": \\\"0\\\",\\\"hh20\\\": \\\"0\\\",\\\"hh21\\\": \\\"0\\\",\\\"hh22\\\": \\\"0\\\",\\\"hh23\\\": \\\"0\\\"}\"}]",
+      "mode": "text/plain",
+      "_type": "websocket_payload"
+    },
+    {
+      "_id": "ws-payload_628892e26d884b64bc6dd933ddb5e221",
+      "parentId": "ws-req_9e8d3ee8ba4e4692bb680354f0d2c5a8",
+      "modified": 1672383195295,
+      "created": 1672382863385,
+      "name": "New Payload",
+      "value": "[2,\"5e8eeb6c-084b-4e91-8e1f-b1fb7fc6ef44\",\"DataTransfer\",{\"vendorId\":\"MODERNTEC\",\"messageId\":\"MeterValues\",\"data\":\"{\\\"chargeBoxSerialNumber\\\":\\\"000002\\\",\\\"chargePointSerialNumber\\\":\\\"01\\\",\\\"connectorId\\\":1,\\\"transactionId\\\":431,\\\"idTag\\\":\\\"C5413\\\",\\\"timestamp\\\":\\\"2022-12-30T02:08:19.094Z\\\",\\\"power\\\":1.0,\\\"eps\\\":1,\\\"ecu\\\":1.0,\\\"accWh\\\":0.049,\\\"accTickWh\\\":0.02,\\\"accTickTime\\\":40,\\\"rechgHr\\\":80,\\\"remnHr\\\":20,\\\"btrRm\\\":81,\\\"slprcUpc\\\":0.0,\\\"crtrUpc\\\":0.0}\"}]",
+      "mode": "text/plain",
+      "_type": "websocket_payload"
+    },
+    {
+      "_id": "ws-payload_b0f8dc7bb2824c86a32d1c8fdc51e160",
+      "parentId": "ws-req_45f63d3869214c1c88c251b1683e88c4",
+      "modified": 1672552406554,
+      "created": 1672551880638,
+      "name": "New Payload",
+      "value": "[2,\"5e8eeb6c-084b-4e91-8e1f-b1fb7fc6ef44\",\"RemoteStartTransaction\",{\"status\":\"Accepted\"}]",
+      "mode": "text/plain",
+      "_type": "websocket_payload"
+    }
+  ]
+}

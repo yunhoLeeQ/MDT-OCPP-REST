@@ -1,0 +1,119 @@
+server:
+  port: 10009
+  timezone: Asia/Seoul
+spring:
+  banner:
+    charset: UTF-8
+    image:
+      location: banner.txt
+  jackson:
+    default-property-inclusion: non_null
+
+  ds-ms:
+    hikari:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      jdbc-url: ${OCPP_MS_DB_URL}
+      username: ${OCPP_MS_DB_USERNAME}
+      password: ${OCPP_MS_DB_PASSWORD}
+      pool-name: HikariMS
+      connection-timeout: 30000
+      validation-timeout: 3000
+      maximum-pool-size: 45
+      max-lifetime: 1740000
+      keepalive-time: 300000
+      leak-detection-threshold: 30000
+
+  ds-mog:
+    hikari:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      jdbc-url: ${OCPP_MOG_DB_URL}
+      username: ${OCPP_MOG_DB_USERNAME}
+      password: ${OCPP_MOG_DB_PASSWORD}
+      pool-name: HikariMOG
+      connection-timeout: 30000
+      validation-timeout: 3000
+      maximum-pool-size: 30
+      max-lifetime: 1740000
+      keepalive-time: 300000
+      leak-detection-threshold: 30000
+
+  jpa:
+    database-platform: org.hibernate.dialect.MariaDB103Dialect
+    properties:
+      hibernate:
+        globally_quoted_identifiers: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        show-sql: true
+        use_sql_comments: true
+        format_sql: true
+        ddl-auto: none
+        naming:
+          physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+
+
+ocpp:
+  websocketserver:
+    host: localhost
+    port: 9009
+    secured: false
+logging:
+  level:
+    root: info
+    com.bnlsoft.ocpp.rest.service.sdk: debug
+    org.springframework.web.servlet.mvc.support: error
+    org:
+      hibernate:
+        SQL: error                # hibernate 실행 쿼리 로그
+        type.descriptor: error    # hibernate 실행 쿼리 바인딩 DATA 로그
+  file.name: logs/rest.log
+---
+spring:
+  profiles:
+    active: local
+  ds-ms:
+    hikari:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      jdbc-url: ${OCPP_LOCAL_MS_DB_URL}
+      username: ${OCPP_LOCAL_MS_DB_USERNAME}
+      password: ${OCPP_LOCAL_MS_DB_PASSWORD}
+      pool-name: HikariMS
+      connection-timeout: 30000
+      validation-timeout: 3000
+      maximum-pool-size: 45
+      max-lifetime: 1740000
+      keepalive-time: 300000
+      leak-detection-threshold: 30000
+
+  ds-mog:
+    hikari:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      jdbc-url: ${OCPP_LOCAL_MOG_DB_URL}
+      username: ${OCPP_LOCAL_MOG_DB_USERNAME}
+      password: ${OCPP_LOCAL_MOG_DB_PASSWORD}
+      pool-name: HikariMOG
+      connection-timeout: 30000
+      validation-timeout: 3000
+      maximum-pool-size: 30
+      max-lifetime: 1740000
+      keepalive-time: 300000
+      leak-detection-threshold: 30000
+
+  jpa:
+    database-platform: org.hibernate.dialect.MariaDB103Dialect
+    properties:
+      hibernate:
+        globally_quoted_identifiers: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        show-sql: true
+        use_sql_comments: true
+        format_sql: true
+        ddl-auto: none
+        naming:
+          physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+
+cors:
+  allowed-origins:
+    https://localhost,
+    http://localhost:9090,
+    https://csms.moderntec.kr,
+    http://csms.moderntec.kr:9090

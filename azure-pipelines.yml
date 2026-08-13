@@ -1,0 +1,90 @@
+# Maven
+# Build your Java project and run tests with Apache Maven.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/java
+
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: AzurePowerShell@5
+  inputs:
+    azureSubscription: 'arm-lsel-kc-evcs-prd'
+    ScriptType: 'InlineScript'
+    Inline: |
+      $RGname="rg-lsel-kc-evcs-prd"
+      $nsgname="nsg-lsel-kc-prd-web-01"
+      $rulename="AllowDevOpsHostedAgentOcppRest"
+      $port=22
+      
+      # Get Public IP
+      $ip=Invoke-RestMethod http://ipinfo.io/json | Select -exp ip
+      echo $ip
+      
+      # Get the NSG resource
+      $nsg = Get-AzNetworkSecurityGroup -Name $nsgname -ResourceGroupName $RGname
+      
+      # Add the inbound security rule.
+      $nsg | Add-AzNetworkSecurityRuleConfig -Name $rulename -Description "AllowDevOpsHostedAgentOcppRest" -Access Allow `
+      -Protocol TCP -Direction Inbound -Priority 900 -SourceAddressPrefix $ip -SourcePortRange * `
+      -DestinationAddressPrefix * -DestinationPortRange $port
+      
+      # Update the NSG.
+      $nsg | Set-AzNetworkSecurityGroup
+
+      # Set time NSG
+      Start-Sleep -Seconds 20
+    azurePowerShellVersion: 'LatestVersion'
+    
+ 
+
+# 아래부터 커스텀설정 (위까지는 공통 설정)
+- task: Gradle@3
+  inputs:
+    gradleWrapperFile: 'gradlew'
+    tasks: 'clean jib'
+    publishJUnitResults: true
+    testResultsFiles: '**/TEST-*.xml'
+    javaHomeOption: 'JDKVersion'
+    sonarQubeRunAnalysis: false
+    spotBugsAnalysis: false
+
+- task: SSH@0
+  inputs:
+    sshEndpoint: 'ssh-lsel-evcs-dev-ms-ap01'
+    runOptions: 'inline'
+    inline: |
+      docker stop rest-server
+      
+      docker rm -f rest-server || true
+      
+      docker login -u acrLselKcEvcs -p xThhQms+lw2TkCczukjyXk3URK9U9HD8 acrlselkcevcs.azurecr.io
+
+      
+       docker run --pull always --restart always --name rest-server -d -p 5006:5005 -p 10000:10000 --network ocpp-network -h rest-server -e OCPP_WEBSOCKETSERVER_HOST=ws-server -v /data01/ocpp/logs:/logs -v /etc/localtime:/etc/localtime:ro -v /usr/share/zoneinfo/Asia/Seoul:/etc/timezone:ro -e "SPRING_DATASOURCE_URL=jdbc:mysql://20.214.254.185:3306/evcs_ms?zeroDateTimeBehavior=convertToNull&noAccessToProcedureBodies=true" -e SPRING_DATASOURCE_USERNAME=lselk_ocpp -e SPRING_DATASOURCE_PASSWORD=lselinkocpp2022@ acrlselkcevcs.azurecr.io/rest:latest
+    failOnStdErr: false
+    readyTimeout: '20000'
+
+#아래는 필수 
+- task: AzurePowerShell@5
+  inputs:
+    azureSubscription: 'arm-lsel-kc-evcs-prd'
+    ScriptType: 'InlineScript'
+    Inline: |
+      $RGname="rg-lsel-kc-evcs-prd"
+      $nsgname="nsg-lsel-kc-prd-web-01"
+      $rulename="AllowDevOpsHostedAgentOcppRest"
+
+      # Get the NSG resource
+      $nsg = Get-AzNetworkSecurityGroup -Name $nsgname -ResourceGroupName $RGname
+      
+      # Remove the inbound Security rule.
+      Remove-AzNetworkSecurityRuleConfig -Name $rulename -NetworkSecurityGroup $nsg
+
+      # Update the NSG.
+      $nsg | Set-AzNetworkSecurityGroup
+    azurePowerShellVersion: LatestVersion
+  condition: always() 
